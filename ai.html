@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  
+
   <!-- PWA & iOS 全螢幕設定 -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -12,13 +12,14 @@
   <meta name="theme-color" content="#090B10">
   <meta name="format-detection" content="telephone=no">
 
-  <title>台股 AI 戰情</title>
+  <title>台股 AI 戰情・即時正式版</title>
 
+  <!-- 動態生成之 512x512 App 圖示與 Manifest -->
   <link id="apple-touch-icon" rel="apple-touch-icon" sizes="512x512" href="">
   <link id="favicon-icon" rel="icon" type="image/png" href="">
   <link id="pwa-manifest" rel="manifest" href="">
 
-  <!-- 字體：Noto Sans TC + Inter + JetBrains Mono -->
+  <!-- 字體：Inter + Noto Sans TC + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -38,7 +39,9 @@
       --down: #00E599;
       --down-bg: rgba(0, 229, 153, 0.13);
       --accent: #38BDF8;
+      --accent-bg: rgba(56, 189, 248, 0.12);
       --amber: #F59E0B;
+      --amber-bg: rgba(245, 158, 11, 0.12);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
@@ -63,7 +66,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* 置中行動優先容器 (桌機呈現精緻手機框架，手機滿版) */
+    /* 置中行動優先容器 */
     .app-shell {
       position: relative;
       max-width: 460px;
@@ -86,46 +89,26 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      padding: calc(12px + var(--safe-top)) 16px 12px;
-      background: rgba(9, 11, 16, 0.86);
+      padding: calc(12px + var(--safe-top)) 14px 12px;
+      background: rgba(9, 11, 16, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 8px;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--amber);
-      flex-shrink: 0;
-      box-shadow: 0 0 8px rgba(245, 158, 11, 0.5);
-    }
-
-    .status-dot.live {
-      background-color: var(--up);
-      box-shadow: 0 0 8px rgba(255, 77, 109, 0.6);
-      animation: pulseDot 2s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.85); }
-    }
-
     .app-title {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: -0.02em;
       color: var(--text-primary);
@@ -135,15 +118,61 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    /* 連線狀態膠囊 */
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .conn-pill:active {
+      background: var(--surface-hover);
+    }
+
+    .conn-pill.live {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.25);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .conn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .conn-pill.live .conn-dot {
+      background-color: var(--accent);
+      box-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
     }
 
     .countdown-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 5px 10px;
+      gap: 4px;
+      padding: 5px 8px;
       border-radius: 999px;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -158,8 +187,8 @@
     }
 
     .icon-btn {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: var(--surface);
       border: 1px solid var(--border);
@@ -176,9 +205,53 @@
       color: var(--text-primary);
     }
 
+    .icon-btn.spinning svg {
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* 未綁定即時中繼提醒條 */
+    .proxy-banner {
+      margin: 12px 16px 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.08);
+      border: 1px solid rgba(245, 158, 11, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      color: #FCD34D;
+    }
+
+    .proxy-banner-link {
+      background: none;
+      border: none;
+      color: #FCD34D;
+      font-size: 12px;
+      text-align: left;
+      cursor: pointer;
+      flex: 1;
+      line-height: 1.4;
+    }
+
+    .proxy-banner-close {
+      background: none;
+      border: none;
+      color: rgba(252, 211, 77, 0.6);
+      font-size: 14px;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
     /* 2. 精簡三欄大盤指標條 */
     .market-strip-wrap {
-      padding: 14px 16px 0;
+      padding: 12px 16px 0;
     }
 
     .market-strip {
@@ -191,7 +264,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 10px;
+      padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 3px;
@@ -268,12 +341,11 @@
 
     .pulse-body {
       display: none;
-      padding: 0 12px 12px;
+      padding: 10px 12px 12px;
       font-size: 12px;
       line-height: 1.6;
       color: var(--text-secondary);
       border-top: 1px solid var(--border);
-      padding-top: 10px;
     }
 
     .pulse-bar.open .pulse-body {
@@ -282,14 +354,14 @@
 
     /* 內容區塊 */
     .tab-section {
-      padding: 16px 16px 0;
+      padding: 14px 16px 0;
     }
 
     .hidden {
       display: none !important;
     }
 
-    /* 3. 分類底線頁籤 + 即時開關 */
+    /* 3. 分類底線頁籤 + 模擬開關 */
     .filter-row {
       display: flex;
       align-items: center;
@@ -369,6 +441,11 @@
       background: var(--up);
     }
 
+    .switch.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
     .switch::after {
       content: '';
       position: absolute;
@@ -407,12 +484,12 @@
     }
 
     @keyframes softFlashUp {
-      0% { background-color: rgba(255, 77, 109, 0.12); }
+      0% { background-color: rgba(255, 77, 109, 0.14); }
       100% { background-color: transparent; }
     }
 
     @keyframes softFlashDown {
-      0% { background-color: rgba(0, 214, 143, 0.12); }
+      0% { background-color: rgba(0, 229, 153, 0.14); }
       100% { background-color: transparent; }
     }
 
@@ -562,17 +639,6 @@
       font-weight: 600;
     }
 
-    .sheet-note {
-      background: rgba(56, 189, 248, 0.07);
-      border: 1px solid rgba(56, 189, 248, 0.16);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 12px;
-      line-height: 1.55;
-      color: #CBD5E1;
-      margin-bottom: 14px;
-    }
-
     .rank-row {
       padding: 14px 2px;
       border-bottom: 1px solid var(--border);
@@ -649,7 +715,7 @@
       color: var(--text-secondary);
     }
 
-    /* 5. Tab 3: 產業快訊 (雜誌排版風) */
+    /* 5. Tab 3: 產業快訊 */
     .search-box {
       position: relative;
       margin-bottom: 12px;
@@ -794,7 +860,7 @@
       cursor: pointer;
     }
 
-    /* 6. Tab 4: 開盤通知 & PWA 教學 */
+    /* 6. Tab 4: 設定（證交所中繼 & 開盤通知） */
     .clean-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -823,10 +889,32 @@
       margin-top: 4px;
     }
 
+    .url-input {
+      width: 100%;
+      margin-top: 12px;
+      background: #080A0F;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .url-input:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
     .primary-btn {
       width: 100%;
-      margin-top: 14px;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border-radius: 10px;
       background: var(--text-primary);
       color: var(--bg);
@@ -837,11 +925,49 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
+      gap: 6px;
       transition: opacity 0.15s ease;
     }
 
     .primary-btn:active { opacity: 0.85; }
+
+    .secondary-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-hover);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .secondary-btn:active {
+      color: var(--text-primary);
+    }
+
+    .proxy-status-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .proxy-status-box.ok {
+      display: block;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #BAE6FD;
+    }
+
+    .proxy-status-box.err {
+      display: block;
+      background: rgba(255, 77, 109, 0.1);
+      border: 1px solid rgba(255, 77, 109, 0.25);
+      color: #FECDD3;
+    }
 
     .accordion {
       background: var(--surface);
@@ -868,12 +994,11 @@
 
     .accordion-body {
       display: none;
-      padding: 0 16px 16px;
+      padding: 12px 16px 16px;
       font-size: 12px;
       line-height: 1.65;
       color: var(--text-secondary);
       border-top: 1px solid var(--border);
-      padding-top: 12px;
     }
 
     .accordion.open .accordion-body { display: block; }
@@ -914,7 +1039,7 @@
       width: 100%;
       max-width: 460px;
       z-index: 35;
-      background: rgba(15, 18, 26, 0.86);
+      background: rgba(15, 18, 26, 0.88);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-top: 1px solid var(--border);
@@ -997,7 +1122,7 @@
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
 
     .sheet-stock-name {
@@ -1025,6 +1150,46 @@
       font-size: 12px;
       font-weight: 600;
       margin-top: 2px;
+    }
+
+    /* 開高低量資訊列 */
+    .ohlv-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .ohlv-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .ohlv-label {
+      font-size: 10px;
+      color: var(--text-muted);
+    }
+
+    .ohlv-val {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .sheet-note {
+      background: rgba(56, 189, 248, 0.07);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.55;
+      color: #CBD5E1;
+      margin-bottom: 14px;
     }
 
     /* 互動圖表區 */
@@ -1055,7 +1220,7 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .stat-card {
@@ -1089,15 +1254,31 @@
     .ob-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
       font-size: 11px;
       color: var(--text-secondary);
       margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .ob-source-badge {
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-secondary);
+    }
+
+    .ob-source-badge.real {
+      background: var(--accent-bg);
+      color: var(--accent);
     }
 
     .ob-ratio-bar {
       height: 4px;
       border-radius: 999px;
-      background: rgba(0, 214, 143, 0.3);
+      background: rgba(0, 229, 153, 0.3);
       overflow: hidden;
       margin-bottom: 10px;
     }
@@ -1188,22 +1369,38 @@
     <!-- 1. 極簡單行頂部標題列 -->
     <header class="top-header">
       <div class="brand-wrap">
-        <span id="header-status-dot" class="status-dot"></span>
         <h1 class="app-title">台股 AI 戰情</h1>
       </div>
       <div class="header-actions">
+        <!-- 連線狀態膠囊 -->
+        <button id="conn-pill" class="conn-pill" onclick="handleConnPillClick()">
+          <span class="conn-dot"></span>
+          <span id="conn-text">基準價模式</span>
+        </button>
+
+        <!-- 開盤倒數膠囊 -->
         <div class="countdown-pill">
-          <span id="countdown-prefix">距開盤</span>
+          <span id="countdown-prefix">開盤</span>
           <strong id="countdown-time" class="mono">--:--:--</strong>
         </div>
-        <button class="icon-btn" onclick="switchTab('alerts')" aria-label="開盤通知">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+
+        <!-- 手動重新整理按鈕 -->
+        <button id="refresh-btn" class="icon-btn" onclick="manualRefresh()" aria-label="重新整理即時報價" title="立即更新報價">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="23 4 23 10 17 10"/>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
           </svg>
         </button>
       </div>
     </header>
+
+    <!-- 未綁定即時中繼提醒列 -->
+    <div id="proxy-banner" class="proxy-banner">
+      <button class="proxy-banner-link" onclick="switchTab('alerts')">
+        尚未綁定即時中繼，目前顯示 12/11 基準價 → <strong>點此設定</strong>
+      </button>
+      <button class="proxy-banner-close" onclick="dismissProxyBanner()" aria-label="關閉提示">✕</button>
+    </div>
 
     <!-- 2. 精簡三欄大盤條 + 可收合單行脈動條 -->
     <section class="market-strip-wrap">
@@ -1245,7 +1442,7 @@
     </section>
 
     <!-- =========================================================
-         TAB 1: 盤面 (Apple Stocks 風格清爽個股清單)
+         TAB 1: 盤面 (Apple Stocks 風格清爽個股與 ETF 清單)
          ========================================================= -->
     <main id="tab-market" class="tab-section">
       <div class="filter-row">
@@ -1256,27 +1453,27 @@
           <button class="cat-tab" data-cat="AI伺服器/PC" onclick="setSector('AI伺服器/PC')">AI伺服器/PC (4)</button>
           <button class="cat-tab" data-cat="資訊資安" onclick="setSector('資訊資安')">資訊資安 (3)</button>
         </div>
-        <div class="live-switch-wrap">
-          <span class="live-label">即時</span>
-          <button id="live-switch" class="switch on" role="switch" aria-checked="true" onclick="toggleLive()"></button>
+        <div class="live-switch-wrap" title="未綁定即時中繼時，可開啟此開關測試盤中跳動動畫">
+          <span class="live-label">模擬</span>
+          <button id="sim-switch" class="switch" role="switch" aria-checked="false" onclick="toggleSim()"></button>
         </div>
       </div>
 
       <div id="stock-list" class="stock-list"></div>
 
       <div class="list-footer-note">
-        <span>點擊個股檢視預測區間與五檔</span>
-        <span id="last-tick-time" class="mono">--:--:--</span>
+        <span>點擊標的檢視預測區間與五檔</span>
+        <span id="last-sync-time" class="mono">2026/12/11 基準價</span>
       </div>
     </main>
 
     <!-- =========================================================
-         TAB 2: AI 預測 (極簡反彈潛力排行榜)
+         TAB 2: 預測 (週一開盤 AI 漲幅預測排行)
          ========================================================= -->
     <section id="tab-forecast" class="tab-section hidden">
       <div class="section-head">
         <h2 class="section-title">週一開盤 AI 漲幅預測排行</h2>
-        <p class="section-sub">綜合隔夜美股連動、均線負乖離與法人籌碼，預估下個交易日反彈上限。點擊個股檢視完整區間錐。</p>
+        <p class="section-sub">綜合隔夜美股連動、均線負乖離與真實五檔買賣盤力道，動態推估收盤漲幅區間。點擊標的檢視完整區間錐。</p>
         <div class="forecast-pills">
           <button class="forecast-pill active" data-fmode="ALL" onclick="setForecastFilter('ALL')">全部 (15)</button>
           <button class="forecast-pill" data-fmode="ETF" onclick="setForecastFilter('ETF')">僅看 ETF (4)</button>
@@ -1287,14 +1484,14 @@
     </section>
 
     <!-- =========================================================
-         TAB 3: 產業快訊 (雜誌排版風新聞流)
+         TAB 3: 快訊 (雜誌排版風新聞流)
          ========================================================= -->
     <section id="tab-news" class="tab-section hidden">
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
         </svg>
-        <input id="news-search" class="search-input" type="text" placeholder="搜尋 00878、0050、台積電、華碩、輝達..." oninput="renderNews()">
+        <input id="news-search" class="search-input" type="text" placeholder="搜尋 0050、00878、台積電、華碩、輝達..." oninput="renderNews()">
       </div>
 
       <div class="news-pills">
@@ -1310,15 +1507,68 @@
     </section>
 
     <!-- =========================================================
-         TAB 4: 開盤通知 & 主畫面安裝教學
+         TAB 4: 設定（證交所即時中繼 & 09:00 開盤通知）
          ========================================================= -->
     <section id="tab-alerts" class="tab-section hidden">
       <div class="section-head">
-        <h2 class="section-title">09:00 開盤通知與 App 設定</h2>
-        <p class="section-sub">每個交易日台灣時間 09:00 準時提醒開盤，並即時啟動漲幅預測。</p>
+        <h2 class="section-title">即時報價連線與推播設定</h2>
+        <p class="section-sub">綁定免費 Cloudflare Worker 中繼網址，每 5 秒同步台灣證交所真實成交價與真實五檔。</p>
       </div>
 
+      <!-- 置頂卡片：證交所即時報價中繼設定 -->
       <div class="clean-card">
+        <div class="card-title">證交所即時報價中繼設定 (Cloudflare Worker)</div>
+        <div class="card-desc">貼上你的 Worker 網址後點擊「儲存並測試連線」，系統將自動記住並切換為真實盤中報價。</div>
+
+        <input id="proxy-url-input" class="url-input mono" type="url" placeholder="https://twse-proxy.你的帳號.workers.dev" autocomplete="off" spellcheck="false">
+
+        <div class="btn-row">
+          <button id="btn-save-proxy" class="primary-btn" onclick="saveAndTestProxy()">儲存並測試連線</button>
+          <button class="secondary-btn" onclick="clearProxySetting()">清除設定</button>
+        </div>
+
+        <div id="proxy-status-box" class="proxy-status-box mono"></div>
+      </div>
+
+      <!-- 摺疊教學：Cloudflare Worker 完整程式碼 -->
+      <div class="accordion">
+        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
+          <span>如何 1 分鐘免費建立 Cloudflare Worker 中繼</span>
+          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="accordion-body">
+          1. 登入免費 <strong>dash.cloudflare.com</strong> → 左側「Workers &amp; Pages」→ 建立新的 Worker（例如命名 <code>twse-proxy</code>）。<br>
+          2. 點擊「Edit code」，將下方完整程式碼貼上並按右上角「<strong>Deploy</strong>」。<br>
+          3. 複製產生的 <code>https://twse-proxy.xxx.workers.dev</code> 網址，貼回上方輸入框即可！
+          <pre id="worker-code" class="code-block">export default {
+  async fetch(request) {
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, OPTIONS",
+      "Content-Type": "application/json;charset=UTF-8",
+    };
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: corsHeaders });
+    }
+    const url = new URL(request.url);
+    const exCh = url.searchParams.get("ex_ch") || "tse_t00.tw|tse_0050.tw|tse_2330.tw";
+    const twseUrl = `https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch=${encodeURIComponent(exCh)}&json=1&delay=0&_=${Date.now()}`;
+    const res = await fetch(twseUrl, {
+      headers: {
+        "User-Agent": "Mozilla/5.0",
+        "Referer": "https://mis.twse.com.tw/stock/fibest.jsp"
+      }
+    });
+    const text = await res.text();
+    return new Response(text, { headers: corsHeaders });
+  }
+};</pre>
+          <button id="copy-worker-btn" class="copy-btn" onclick="copyText('worker-code', 'copy-worker-btn')">一鍵複製 Worker 程式碼</button>
+        </div>
+      </div>
+
+      <!-- 每日 09:00 自動開盤通知卡片 -->
+      <div class="clean-card" style="margin-top: 14px;">
         <div class="card-row">
           <div>
             <div class="card-title">每日 09:00 自動開盤通知</div>
@@ -1327,7 +1577,7 @@
           <button id="notif-switch" class="switch" role="switch" aria-checked="false" onclick="toggleNotificationPermission()"></button>
         </div>
 
-        <button class="primary-btn" onclick="triggerMarketOpenAlert(true)">
+        <button class="primary-btn" style="margin-top:12px;" onclick="triggerMarketOpenAlert(true)">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
             <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
@@ -1336,21 +1586,21 @@
         </button>
       </div>
 
-      <!-- 摺疊教學 1: iPhone Safari 加入主畫面 -->
-      <div class="accordion" id="acc-pwa">
+      <!-- 摺疊教學：iPhone Safari 加入主畫面 -->
+      <div class="accordion">
         <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
-          <span>iPhone 加入主畫面（全螢幕 App 模式）</span>
+          <span>iPhone Safari 加入主畫面（全螢幕 App 模式）</span>
           <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
         <div class="accordion-body">
-          1. 使用 iPhone 內建 <strong>Safari</strong> 開啟本網頁固定網址（如 Netlify 或 GitHub Pages 網址）。<br>
+          1. 使用 iPhone 內建 <strong>Safari</strong> 開啟本網頁的固定網址（如 Netlify 或 GitHub Pages 網址）。<br>
           2. 點擊底部中央「<strong>分享 (⍐)</strong>」→ 選擇「<strong>加入主畫面</strong>」。<br>
-          3. 桌面將出現專屬深色圖示，點開即為無邊框全螢幕 App。
+          3. 桌面將出現專屬黑曜石圖示，點開即為無邊框全螢幕 App。
         </div>
       </div>
 
-      <!-- 摺疊教學 2: iOS 捷徑 09:00 自動喚醒 -->
-      <div class="accordion" id="acc-shortcut">
+      <!-- 摺疊教學：iOS 捷徑 09:00 自動喚醒 -->
+      <div class="accordion">
         <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
           <span>iOS 捷徑自動化：鎖屏也能 09:00 準時喚醒</span>
           <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
@@ -1361,42 +1611,9 @@
           3. 加入動作「<strong>顯示通知</strong>」（輸入：台股 09:00 開盤！）與「<strong>打開 URL</strong>」（貼上你的網頁網址）。
         </div>
       </div>
-
-      <!-- 摺疊教學 3: Python Telegram 24H 背景機器人 -->
-      <div class="accordion" id="acc-bot">
-        <button class="accordion-head" onclick="this.parentElement.classList.toggle('open')">
-          <span>進階：Python 24H 背景 Telegram 開盤推播腳本</span>
-          <svg class="acc-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <div class="accordion-body">
-          將此腳本部署至免費雲端排程（如 GitHub Actions），即可每日 09:00 抓取證交所 OpenAPI 並傳送 Telegram 訊息：
-          <pre id="py-code" class="code-block">import requests, time, schedule
-TG_TOKEN = "YOUR_BOT_TOKEN"
-CHAT_ID = "YOUR_CHAT_ID"
-CODES = ["2330", "2454", "2317", "2357", "7765"]
-
-def open_alert():
-    q = "|".join([f"tse_{c}.tw" for c in CODES])
-    r = requests.get(f"https://mis.twse.com.tw/stock/api/getStockInfo.jsp?ex_ch={q}").json()
-    msg = ["台股 09:00 開盤快報"]
-    for i in r.get("msgArray", []):
-        y = float(i["y"])
-        p = float(i["z"] if i["z"] != "-" else i.get("o", y))
-        pct = (p - y) / y * 100
-        msg.append(f"{i['c']} {i['n']}: {p} ({pct:+.2f}%)")
-    requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-                  json={"chat_id": CHAT_ID, "text": "\n".join(msg)})
-
-schedule.every().monday.at("09:00").do(open_alert)
-while True:
-    schedule.run_pending()
-    time.sleep(1)</pre>
-          <button id="copy-py-btn" class="copy-btn" onclick="copyPythonSnippet()">複製程式碼</button>
-        </div>
-      </div>
     </section>
 
-    <!-- 固定極簡底部導覽列 (4 枚精簡 SVG 圖示) -->
+    <!-- 固定極簡底部導覽列 -->
     <nav class="bottom-nav" aria-label="主導覽">
       <button class="nav-item active" data-tab="market" onclick="switchTab('market')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -1420,10 +1637,10 @@ while True:
       </button>
       <button class="nav-item" data-tab="alerts" onclick="switchTab('alerts')">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
         </svg>
-        <span>推播</span>
+        <span>設定</span>
       </button>
     </nav>
   </div>
@@ -1435,12 +1652,32 @@ while True:
 
       <div class="sheet-header">
         <div>
-          <div id="sh-name" class="sheet-stock-name">台積電</div>
-          <div id="sh-sub" class="sheet-stock-sub mono">2330 · 半導體</div>
+          <div id="sh-name" class="sheet-stock-name">元大台灣50</div>
+          <div id="sh-sub" class="sheet-stock-sub mono">0050 · 熱門 ETF</div>
         </div>
         <div class="sheet-price-box">
-          <div id="sh-price" class="sheet-price mono text-up">2,005.0</div>
-          <div id="sh-chg" class="sheet-chg mono text-up">+0.0 (+0.00%)</div>
+          <div id="sh-price" class="sheet-price mono text-down">86.15</div>
+          <div id="sh-chg" class="sheet-chg mono text-down">-4.95 (-5.43%)</div>
+        </div>
+      </div>
+
+      <!-- 開高低量資訊列 -->
+      <div class="ohlv-strip mono">
+        <div class="ohlv-item">
+          <span class="ohlv-label">開盤</span>
+          <span id="sh-open" class="ohlv-val">--</span>
+        </div>
+        <div class="ohlv-item">
+          <span class="ohlv-label">最高</span>
+          <span id="sh-high" class="ohlv-val">--</span>
+        </div>
+        <div class="ohlv-item">
+          <span class="ohlv-label">最低</span>
+          <span id="sh-low" class="ohlv-val">--</span>
+        </div>
+        <div class="ohlv-item">
+          <span class="ohlv-label">成交量(張)</span>
+          <span id="sh-vol" class="ohlv-val">--</span>
         </div>
       </div>
 
@@ -1459,26 +1696,29 @@ while True:
       <div class="stat-grid">
         <div class="stat-card">
           <div class="stat-label">AI 預估收盤區間</div>
-          <div id="sh-range" class="stat-val mono">2,033~2,065</div>
+          <div id="sh-range" class="stat-val mono">--</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">預估漲幅</div>
-          <div id="sh-upside" class="stat-val mono text-up">+1.1%~+2.7%</div>
+          <div id="sh-upside" class="stat-val mono text-up">--</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">模型信心度</div>
-          <div id="sh-conf" class="stat-val mono" style="color:var(--accent);">86%</div>
+          <div id="sh-conf" class="stat-val mono" style="color:var(--accent);">--</div>
         </div>
       </div>
 
-      <!-- 精簡五檔報價 -->
+      <!-- 五檔委買賣報價 -->
       <div class="ob-box">
         <div class="ob-header">
-          <span>五檔委買賣深度</span>
-          <span id="sh-ob-ratio" class="mono">買盤 55% · 賣盤 45%</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <span>五檔委買賣深度</span>
+            <span id="sh-ob-badge" class="ob-source-badge">推估五檔</span>
+          </div>
+          <span id="sh-ob-ratio" class="mono">買盤 50% · 賣盤 50%</span>
         </div>
         <div class="ob-ratio-bar">
-          <div id="sh-ob-bar" class="ob-ratio-buy" style="width:55%"></div>
+          <div id="sh-ob-bar" class="ob-ratio-buy" style="width:50%"></div>
         </div>
         <div class="ob-cols-head mono">
           <span>委買量</span>
@@ -1493,115 +1733,159 @@ while True:
 
   <script>
     // =========================================================================
-    // 2. 15 檔核心個股與熱門 ETF 資料 (2026/12/11 收盤與週一預測基準)
+    // 1. 動態生成 512x512 黑曜石 App 圖示與 Web App Manifest
     // =========================================================================
+    function initPWA() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+        bgGrad.addColorStop(0, '#0D121F');
+        bgGrad.addColorStop(1, '#05070C');
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        const glow = ctx.createRadialGradient(256, 256, 20, 256, 256, 220);
+        glow.addColorStop(0, 'rgba(56, 189, 248, 0.22)');
+        glow.addColorStop(0.6, 'rgba(255, 77, 109, 0.08)');
+        glow.addColorStop(1, 'rgba(9, 11, 16, 0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+        ctx.lineWidth = 8;
+        ctx.beginPath();
+        ctx.roundRect(106, 106, 300, 300, 64);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#FF4D6D';
+        ctx.lineWidth = 18;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.shadowColor = 'rgba(255, 77, 109, 0.65)';
+        ctx.shadowBlur = 24;
+        ctx.beginPath();
+        ctx.moveTo(155, 315);
+        ctx.lineTo(220, 255);
+        ctx.lineTo(275, 285);
+        ctx.lineTo(355, 190);
+        ctx.stroke();
+
+        ctx.shadowColor = 'rgba(56, 189, 248, 0.85)';
+        ctx.shadowBlur = 20;
+        ctx.fillStyle = '#38BDF8';
+        ctx.beginPath();
+        ctx.arc(355, 190, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        const iconUrl = canvas.toDataURL('image/png');
+        document.getElementById('apple-touch-icon').href = iconUrl;
+        document.getElementById('favicon-icon').href = iconUrl;
+
+        const manifest = {
+          name: '台股 AI 戰情・即時正式版',
+          short_name: '台股AI戰情',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#090B10',
+          theme_color: '#090B10',
+          icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+      } catch (err) {
+        console.warn('PWA init skipped:', err);
+      }
+    }
+
+    // =========================================================================
+    // 2. 大盤與 15 檔核心標的資料 (校正為 2026/12/11 真實收盤基準價)
+    // =========================================================================
+    const taiexState = {
+      prev: 38880.12,
+      price: 36814.39
+    };
+
     const stocks = [
       // 熱門 ETF (4 檔)
-      { code: '0050', name: '元大台灣50', sector: '熱門 ETF', prev: 81.60, price: 78.50, estLow: 1.2, estHigh: 2.8, conf: 84, support: 77.50, resist: 81.20, note: '台積電權重高，隔夜美股科技反彈有望帶動週一跳空回神。', history: [81.20, 80.50, 79.80, 79.20, 78.90, 78.60, 78.50] },
-      { code: '0056', name: '元大高股息', sector: '熱門 ETF', prev: 43.75, price: 42.80, estLow: 0.5, estHigh: 1.6, conf: 81, support: 42.30, resist: 43.80, note: '高息防禦特性顯著，急跌段抗跌力優於大盤，低檔承接買盤穩定。', history: [43.60, 43.40, 43.25, 43.10, 42.95, 42.85, 42.80] },
-      { code: '00878', name: '國泰永續高股息', sector: '熱門 ETF', prev: 28.20, price: 27.65, estLow: 0.6, estHigh: 1.8, conf: 83, support: 27.50, resist: 28.40, note: '11/17 除息 1.25 元後處於貼息震盪，金融與電信權重緩衝 AI 賣壓，觀察 27.5 支撐。', history: [28.15, 28.05, 27.90, 27.80, 27.75, 27.70, 27.65] },
-      { code: '00881', name: '國泰台灣科技龍頭', sector: '熱門 ETF', prev: 36.25, price: 34.60, estLow: 1.5, estHigh: 3.4, conf: 85, support: 34.00, resist: 36.10, note: '高度聚焦台灣半導體與 AI 供應鏈，跌深負乖離大，反彈彈性居四檔 ETF 之首。', history: [36.05, 35.70, 35.40, 35.10, 34.85, 34.70, 34.60] },
+      { code: '0050', name: '元大台灣50', sector: '熱門 ETF', prev: 91.10, price: 86.15, open: 89.20, high: 89.50, low: 85.90, vol: 48210, estLow: 1.2, estHigh: 2.8, conf: 85, support: 85.00, resist: 89.50, note: '台積電權重高，12/11 收 86.15 元（-5.43%）；隔夜美股科技止血，週一有望領軍反彈。', history: [90.20, 89.10, 88.30, 87.50, 86.90, 86.40, 86.15], realOrderBook: null },
+      { code: '0056', name: '元大高股息', sector: '熱門 ETF', prev: 46.84, price: 45.00, open: 46.10, high: 46.25, low: 44.85, vol: 62450, estLow: 0.6, estHigh: 1.7, conf: 82, support: 44.20, resist: 46.50, note: '高息防禦特性顯著，12/11 收 45.00 元（-3.93%），急跌段抗跌力優於大盤。', history: [46.40, 46.10, 45.80, 45.55, 45.30, 45.10, 45.00], realOrderBook: null },
+      { code: '00878', name: '國泰永續高股息', sector: '熱門 ETF', prev: 28.45, price: 27.50, open: 28.10, high: 28.15, low: 27.42, vol: 95180, estLow: 0.7, estHigh: 1.9, conf: 84, support: 27.20, resist: 28.50, note: '12/11 收 27.50 元（-3.34%），金融與電信權重緩衝 AI 賣壓，觀察 27.20 支撐。', history: [28.25, 28.05, 27.90, 27.78, 27.66, 27.55, 27.50], realOrderBook: null },
+      { code: '00881', name: '國泰台灣科技龍頭', sector: '熱門 ETF', prev: 40.10, price: 37.53, open: 39.20, high: 39.35, low: 37.40, vol: 34120, estLow: 1.6, estHigh: 3.5, conf: 85, support: 36.80, resist: 39.50, note: '高度聚焦台灣半導體與 AI 供應鏈，12/11 收 37.53 元（-6.41%），負乖離大、反彈彈性居冠。', history: [39.60, 39.10, 38.70, 38.30, 37.95, 37.70, 37.53], realOrderBook: null },
       // 半導體 (4 檔)
-      { code: '2330', name: '台積電', sector: '半導體', prev: 2110.0, price: 2005.0, estLow: 1.8, estHigh: 3.5, conf: 86, support: 1980.0, resist: 2090.0, note: '全球晶圓代工龍頭，11 月營收創高，隔夜美股費半止穩有利週一領軍反彈。', history: [2090, 2070, 2050, 2035, 2020, 2010, 2005] },
-      { code: '2454', name: '聯發科', sector: '半導體', prev: 1720.0, price: 1645.0, estLow: 1.1, estHigh: 2.9, conf: 79, support: 1615.0, resist: 1705.0, note: '天璣旗艦與雲端 ASIC 雙引擎支撐，短線跌深乖離擴大具反彈動能。', history: [1705, 1690, 1680, 1665, 1655, 1650, 1645] },
-      { code: '3661', name: '世芯-KY', sector: '半導體', prev: 3345.0, price: 3120.0, estLow: 2.2, estHigh: 4.8, conf: 76, support: 3050.0, resist: 3290.0, note: '高波動客製化 AI 晶片指標股，籌碼洗淨後反彈彈性位居半導體之冠。', history: [3300, 3260, 3220, 3190, 3160, 3135, 3120] },
-      { code: '3711', name: '日月光投控', sector: '半導體', prev: 229.0, price: 218.5, estLow: 1.0, estHigh: 2.5, conf: 80, support: 214.0, resist: 226.5, note: '先進封裝產能持續吃緊，高殖利率與基本面提供下檔防禦支撐。', history: [227.0, 225.5, 224.0, 222.0, 220.5, 219.5, 218.5] },
+      { code: '2330', name: '台積電', sector: '半導體', prev: 2110.0, price: 2005.0, open: 2075.0, high: 2080.0, low: 2000.0, vol: 68420, estLow: 1.8, estHigh: 3.5, conf: 86, support: 1980.0, resist: 2090.0, note: '全球晶圓代工龍頭，11 月營收創高，隔夜美股費半止穩有利週一領軍反彈。', history: [2090, 2070, 2050, 2035, 2020, 2010, 2005], realOrderBook: null },
+      { code: '2454', name: '聯發科', sector: '半導體', prev: 1720.0, price: 1645.0, open: 1695.0, high: 1700.0, low: 1640.0, vol: 14280, estLow: 1.1, estHigh: 2.9, conf: 79, support: 1615.0, resist: 1705.0, note: '天璣旗艦與雲端 ASIC 雙引擎支撐，短線跌深乖離擴大具反彈動能。', history: [1705, 1690, 1680, 1665, 1655, 1650, 1645], realOrderBook: null },
+      { code: '3661', name: '世芯-KY', sector: '半導體', prev: 3345.0, price: 3120.0, open: 3280.0, high: 3295.0, low: 3110.0, vol: 4920, estLow: 2.2, estHigh: 4.8, conf: 76, support: 3050.0, resist: 3290.0, note: '高波動客製化 AI 晶片指標股，籌碼洗淨後反彈彈性位居半導體之冠。', history: [3300, 3260, 3220, 3190, 3160, 3135, 3120], realOrderBook: null },
+      { code: '3711', name: '日月光投控', sector: '半導體', prev: 229.0, price: 218.5, open: 225.5, high: 226.0, low: 218.0, vol: 19840, estLow: 1.0, estHigh: 2.5, conf: 80, support: 214.0, resist: 226.5, note: '先進封裝產能持續吃緊，高殖利率與基本面提供下檔防禦支撐。', history: [227.0, 225.5, 224.0, 222.0, 220.5, 219.5, 218.5], realOrderBook: null },
       // AI伺服器/PC (4 檔)
-      { code: '2317', name: '鴻海', sector: 'AI伺服器/PC', prev: 262.0, price: 248.5, estLow: 1.4, estHigh: 3.2, conf: 82, support: 244.0, resist: 259.0, note: 'AI 伺服器機櫃組裝龍頭，11 月營收創高，公股與投信逢低承接明顯。', history: [259.5, 257.0, 255.0, 253.0, 251.0, 249.5, 248.5] },
-      { code: '2382', name: '廣達', sector: 'AI伺服器/PC', prev: 361.5, price: 342.0, estLow: 1.6, estHigh: 3.6, conf: 81, support: 336.0, resist: 358.0, note: '北美雲端大廠主力伺服器供應商，急跌後本益比修正至具吸引力區間。', history: [358.0, 355.0, 352.0, 349.0, 346.5, 344.0, 342.0] },
-      { code: '2357', name: '華碩', sector: 'AI伺服器/PC', prev: 765.0, price: 738.0, estLow: 0.9, estHigh: 2.4, conf: 78, support: 725.0, resist: 762.0, note: '11 月營收創歷年同期新高，AI 伺服器 Q4 放量具基本面保護。', history: [760.0, 756.0, 752.0, 748.0, 744.0, 740.0, 738.0] },
-      { code: '2308', name: '台達電', sector: 'AI伺服器/PC', prev: 492.0, price: 468.0, estLow: 1.3, estHigh: 2.8, conf: 82, support: 460.0, resist: 486.0, note: 'AI 資料中心高壓電源與液冷散熱核心廠，長線法人持股穩固。', history: [488.0, 484.0, 480.0, 476.0, 473.0, 470.0, 468.0] },
+      { code: '2317', name: '鴻海', sector: 'AI伺服器/PC', prev: 262.0, price: 248.5, open: 258.0, high: 259.0, low: 247.5, vol: 112500, estLow: 1.4, estHigh: 3.2, conf: 82, support: 244.0, resist: 259.0, note: 'AI 伺服器機櫃組裝龍頭，11 月營收創高，公股與投信逢低承接明顯。', history: [259.5, 257.0, 255.0, 253.0, 251.0, 249.5, 248.5], realOrderBook: null },
+      { code: '2382', name: '廣達', sector: 'AI伺服器/PC', prev: 361.5, price: 342.0, open: 356.0, high: 357.5, low: 341.0, vol: 43600, estLow: 1.6, estHigh: 3.6, conf: 81, support: 336.0, resist: 358.0, note: '北美雲端大廠主力伺服器供應商，急跌後本益比修正至具吸引力區間。', history: [358.0, 355.0, 352.0, 349.0, 346.5, 344.0, 342.0], realOrderBook: null },
+      { code: '2357', name: '華碩', sector: 'AI伺服器/PC', prev: 765.0, price: 738.0, open: 758.0, high: 760.0, low: 735.0, vol: 8940, estLow: 0.9, estHigh: 2.4, conf: 78, support: 725.0, resist: 762.0, note: '11 月營收創歷年同期新高，AI 伺服器 Q4 放量具基本面保護。', history: [760.0, 756.0, 752.0, 748.0, 744.0, 740.0, 738.0], realOrderBook: null },
+      { code: '2308', name: '台達電', sector: 'AI伺服器/PC', prev: 492.0, price: 468.0, open: 486.0, high: 488.0, low: 466.5, vol: 16300, estLow: 1.3, estHigh: 2.8, conf: 82, support: 460.0, resist: 486.0, note: 'AI 資料中心高壓電源與液冷散熱核心廠，長線法人持股穩固。', history: [488.0, 484.0, 480.0, 476.0, 473.0, 470.0, 468.0], realOrderBook: null },
       // 資訊資安 (3 檔)
-      { code: '7765', name: '中華資安', sector: '資訊資安', prev: 318.5, price: 315.0, estLow: 0.8, estHigh: 2.2, conf: 77, support: 310.0, resist: 324.0, note: '純內需資安託管龍頭，不受出口管制雜音干擾，大盤重挫時展現高度抗跌力。', history: [318.0, 317.5, 317.0, 316.5, 316.0, 315.5, 315.0] },
-      { code: '5203', name: '訊連', sector: '資訊資安', prev: 123.0, price: 124.5, estLow: 1.0, estHigh: 2.6, conf: 75, support: 121.0, resist: 128.5, note: '生成式 AI 軟體訂閱營收穩健，逆勢收紅成為盤面資金避風港。', history: [123.0, 123.5, 123.5, 124.0, 124.0, 124.5, 124.5] },
-      { code: '3029', name: '零壹', sector: '資訊資安', prev: 151.5, price: 148.0, estLow: 1.2, estHigh: 3.1, conf: 78, support: 145.0, resist: 153.5, note: '企業資安與 AI 基礎架構代理龍頭，跌幅遠小於大盤且買盤承接積極。', history: [151.0, 150.5, 149.5, 149.0, 148.5, 148.5, 148.0] }
+      { code: '7765', name: '中華資安', sector: '資訊資安', prev: 318.5, price: 315.0, open: 318.0, high: 319.0, low: 313.5, vol: 3150, estLow: 0.8, estHigh: 2.2, conf: 77, support: 310.0, resist: 324.0, note: '純內需資安託管龍頭，不受出口管制雜音干擾，大盤重挫時展現高度抗跌力。', history: [318.0, 317.5, 317.0, 316.5, 316.0, 315.5, 315.0], realOrderBook: null },
+      { code: '5203', name: '訊連', sector: '資訊資安', prev: 123.0, price: 124.5, open: 123.0, high: 125.5, low: 122.5, vol: 2840, estLow: 1.0, estHigh: 2.6, conf: 75, support: 121.0, resist: 128.5, note: '生成式 AI 軟體訂閱營收穩健，逆勢收紅成為盤面資金避風港。', history: [123.0, 123.5, 123.5, 124.0, 124.0, 124.5, 124.5], realOrderBook: null },
+      { code: '3029', name: '零壹', sector: '資訊資安', prev: 151.5, price: 148.0, open: 150.5, high: 151.0, low: 147.0, vol: 6120, estLow: 1.2, estHigh: 3.1, conf: 78, support: 145.0, resist: 153.5, note: '企業資安與 AI 基礎架構代理龍頭，跌幅遠小於大盤且買盤承接積極。', history: [151.0, 150.5, 149.5, 149.0, 148.5, 148.5, 148.0], realOrderBook: null }
     ];
 
     // =========================================================================
-    // 3. 2026/12/11–12/12 產業與 ETF 動向快訊
+    // 3. 8 則 2026/12/11–12/12 產業與 ETF 動向快訊
     // =========================================================================
     const newsData = [
       {
         id: 1, cat: 'ETF 動向', time: '12/12 08:45',
         title: '台股急殺引發 ETF 低接潮！0050、00878 與 00881 盤中零股與定期定額買盤湧現',
-        lead: '面對大盤單週回檔逾 12%，小資族與長線存股資金逆勢加碼市值型 0050 與高股息 00878、0056，科技型 00881 成為搶反彈首選。',
+        lead: '面對大盤單週回檔逾 12%，小資族與長線存股資金逆勢加碼市值型 0050（86.15 元）與高股息 00878、0056，科技型 00881 成搶反彈焦點。',
         insight: '00878 目前處於 11 月除息後的貼息區間，殖利率保護傘顯現；若看好週一美股帶動 AI 權值股反彈，0050 與 00881 彈性最高。',
         tags: ['0050', '00878', '00881', '0056']
       },
       {
         id: 2, cat: '總經大盤', time: '12/12 08:30',
-        theme_color: '#090B10',
-        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
-    }
-
-    // =========================================================================
-    // 2. 11 檔核心個股資料 (2026/12/11 收盤基準)
-    // =========================================================================
-    const stocks = [
-      { code: '2330', name: '台積電', sector: '半導體', prev: 2010.0, price: 2010.0, estLow: 1.15, estHigh: 2.75, conf: 86, support: 1980.0, resist: 2065.0, history: [1995, 2000, 1995, 2005, 2000, 2010, 2010] },
-      { code: '2454', name: '聯發科', sector: '半導體', prev: 3595.0, price: 3595.0, estLow: 0.90, estHigh: 2.40, conf: 81, support: 3520.0, resist: 3680.0, history: [3575, 3580, 3585, 3580, 3590, 3595, 3595] },
-      { code: '3661', name: '世芯-KY', sector: '半導體', prev: 4180.0, price: 4180.0, estLow: 1.45, estHigh: 3.55, conf: 83, support: 4050.0, resist: 4340.0, history: [4140, 4150, 4145, 4165, 4170, 4185, 4180] },
-      { code: '3711', name: '日月光投控', sector: '半導體', prev: 184.5, price: 184.5, estLow: 0.70, estHigh: 2.00, conf: 78, support: 180.0, resist: 190.0, history: [182.5, 183.0, 183.0, 184.0, 183.5, 184.5, 184.5] },
-      { code: '2317', name: '鴻海', sector: 'AI伺服器', prev: 210.5, price: 210.5, estLow: 0.95, estHigh: 2.45, conf: 84, support: 206.0, resist: 216.5, history: [208.5, 209.0, 209.5, 209.5, 210.0, 210.5, 210.5] },
-      { code: '2382', name: '廣達', sector: 'AI伺服器', prev: 266.0, price: 266.0, estLow: 0.65, estHigh: 2.10, conf: 77, support: 260.0, resist: 274.0, history: [263.5, 264.0, 265.0, 264.5, 265.5, 266.0, 266.0] },
-      { code: '2357', name: '華碩', sector: 'AI伺服器', prev: 765.0, price: 765.0, estLow: 0.55, estHigh: 1.95, conf: 76, support: 752.0, resist: 785.0, history: [760.0, 762.0, 763.0, 764.0, 766.0, 765.0, 765.0] },
-      { code: '2308', name: '台達電', sector: 'AI伺服器', prev: 964.0, price: 964.0, estLow: 0.50, estHigh: 1.85, conf: 79, support: 945.0, resist: 990.0, history: [958.0, 960.0, 961.0, 962.0, 965.0, 964.0, 964.0] },
-      { code: '7765', name: '中華資安', sector: '資安軟體', prev: 298.0, price: 298.0, estLow: 1.10, estHigh: 2.80, conf: 83, support: 292.0, resist: 308.0, history: [295.0, 296.0, 296.5, 297.0, 298.5, 298.0, 298.0] },
-      { code: '5203', name: '訊連', sector: '資安軟體', prev: 114.5, price: 114.5, estLow: 0.50, estHigh: 1.80, conf: 75, support: 112.0, resist: 118.0, history: [113.0, 113.5, 113.5, 114.0, 114.5, 114.5, 114.5] },
-      { code: '3029', name: '零壹', sector: '資安軟體', prev: 138.0, price: 138.0, estLow: 0.80, estHigh: 2.25, conf: 80, support: 134.5, resist: 143.0, history: [136.5, 137.0, 137.0, 137.5, 138.5, 138.0, 138.0] }
-    ];
-
-    // =========================================================================
-    // 3. 7 則 2026/12/11–12/12 產業快訊
-    // =========================================================================
-    const newsData = [
-      {
-        id: 1, cat: '總經大盤', time: '12/12 08:30',
         title: '隔夜那斯達克勁揚 +1.10%、費半 +0.68% 止跌回穩，台股週一力拚守穩 36,743 點',
         lead: '美股週五擺脫聯準會鷹派升息恐慌，科技股率先收紅止血，為週一台股開盤注入強心針。',
         insight: '觀察週一 09:00 開盤後前 30 分鐘量能是否溫和放大，若權值股開高並守穩前低 36,743 點，短線反彈格局即可確立。',
         tags: ['2330', '2454', '2317']
       },
       {
-        id: 2, cat: '半導體', time: '12/12 07:45',
+        id: 3, cat: '半導體', time: '12/12 07:45',
         title: 'WSTS 上修全球半導體產值展望，台積電 11 月營收創高提供長線估值支撐',
         lead: '世界半導體貿易統計組織看好 AI 資料中心算力與先進封裝擴張，台灣核心晶片廠獲利能見度維持高檔。',
         insight: '先進製程與 CoWoS 產能依舊供不應求，短線因市場流動性造成的回檔，正吸引長線法人逢低承接。',
         tags: ['2330', '3711', '3661']
       },
       {
-        id: 3, cat: 'AI伺服器', time: '12/11 19:20',
+        id: 4, cat: 'AI伺服器', time: '12/11 19:20',
         title: '輝達 10-Q 補交後市場消化內控與合規查核進度，台系 ODM 廠重申出貨正常',
         lead: '輝達確認歷史財報無須重編，鴻海、廣達、華碩等台灣伺服器主力代工廠同步強調依法合規且交期穩定。',
         insight: '不確定性最恐慌的階段已過，後續留意美國跨國流向驗證細節落地後，ODM 族群的估值修復空間。',
         tags: ['2317', '2382', '2357']
       },
       {
-        id: 4, cat: 'AI伺服器', time: '12/11 17:40',
+        id: 5, cat: 'AI伺服器', time: '12/11 17:40',
         title: '華碩 11 月營收 960.63 億元寫同期新高，Q4 AI 伺服器動能強勁',
         lead: '受惠 AI 伺服器出貨放量，華碩前 11 月累計營收年增逾四成，公司預估第四季伺服器業務季增 100% 至 150%。',
         insight: '雖須留意記憶體等關鍵零組件漲價對傳統 PC 毛利率的短期壓力，但低本益比與高殖利率提供下檔保護。',
         tags: ['2357', '2308']
       },
       {
-        id: 5, cat: '總經大盤', time: '12/11 16:30',
+        id: 6, cat: '總經大盤', time: '12/11 16:30',
         title: '融資餘額自高點大減 34% 至 4,334 億元，內資與公股逢低承接',
         lead: '台股急跌期間高槓桿浮額大幅清洗，八大公股行庫與投信連續站在買方支撐權值股。',
         insight: '籌碼沉澱後連鎖斷頭風險已顯著降低，唯週一早盤仍須消化最後一批週末追繳賣單，建議分批布局。',
-        tags: ['2330', '2317']
+        tags: ['2330', '2317', '0050']
       },
       {
-        id: 6, cat: '資安軟體', time: '12/11 15:10',
+        id: 7, cat: '資安軟體', time: '12/11 15:10',
         title: '台灣資安與邊緣 AI 軟體族群抗跌，中華資安與訊連受企業導入需求帶動',
         lead: '在硬體供應鏈面臨出口稽核雜音之際，純內需型資安託管與訂閱制 AI 軟體股展現高度防禦韌性。',
         insight: '不受關稅與晶片出口管制影響，且企業資安合規預算剛性成長，適合做為震盪盤勢中的防禦配置。',
         tags: ['7765', '5203', '3029']
       },
       {
-        id: 7, cat: '總經大盤', time: '12/11 14:20',
+        id: 8, cat: '總經大盤', time: '12/11 14:20',
         title: '聯準會鷹派訊號壓抑短線估值，法人聚焦低本益比與高成長 AI 供應鏈',
         lead: '美國通膨黏性使利率維持高檔預期升溫，外資操作轉向精選具實質營收增速與現金流護城河的科技股。',
         insight: '高利率環境下，市場將優先汰弱留強，營收創高且本益比處於合理區間的 AI 基礎設施股最具勝算。',
@@ -1609,16 +1893,23 @@ while True:
       }
     ];
 
-    // 狀態變數
+    // =========================================================================
+    // 4. 狀態變數與台股升降單位 / 格式化工具
+    // =========================================================================
+    const PROXY_STORAGE_KEY = 'twse_proxy_url';
+    let proxyUrl = (localStorage.getItem(PROXY_STORAGE_KEY) || '').trim();
+    let isProxyConnected = false;
+    let isSimulating = false; // 預設關閉，避免誤以為基準價是即時報價
     let currentSector = 'ALL';
     let currentForecastFilter = 'ALL';
     let currentNewsCat = 'ALL';
-    let isLive = true;
     let activeSheetCode = null;
     let lastNotifiedDate = '';
+    let pollTimer = null;
 
     function getTick(p, sector) {
       if (sector === '熱門 ETF') return p < 50 ? 0.01 : 0.05;
+      if (p < 10) return 0.01;
       if (p < 50) return 0.05;
       if (p < 100) return 0.1;
       if (p < 500) return 0.5;
@@ -1627,16 +1918,270 @@ while True:
     }
 
     function fmt(p, sector) {
-      if (sector === '熱門 ETF' || p < 50) return p.toFixed(2);
-      return p.toFixed(1);
+      if (p === null || p === undefined || Number.isNaN(p)) return '--';
+      if (sector === '熱門 ETF' || p < 50) return Number(p).toFixed(2);
+      return Number(p).toFixed(1);
     }
 
-    function fmt(p) {
-      return p < 50 ? p.toFixed(2) : p.toFixed(1);
+    function parseNum(val) {
+      if (val === undefined || val === null || val === '' || val === '-') return null;
+      const n = parseFloat(val);
+      return Number.isNaN(n) ? null : n;
+    }
+
+    function splitOrderField(str) {
+      if (!str || str === '-') return [];
+      return str.split('_').filter(x => x !== '').slice(0, 5).map(x => parseFloat(x));
     }
 
     // =========================================================================
-    // 4. 台灣時間倒數與 09:00 自動推播引擎
+    // 5. 真實證交所即時報價與五檔串接引擎 (Cloudflare Worker Proxy)
+    // =========================================================================
+    function buildExChQuery() {
+      const codes = ['tse_t00.tw', ...stocks.map(s => `tse_${s.code}.tw`)];
+      return codes.join('|');
+    }
+
+    async function fetchRealTwseQuotes(isManualTest = false) {
+      if (!proxyUrl) return { ok: false, error: '尚未設定中繼網址' };
+
+      const cleanBase = proxyUrl.replace(/\/+$/, '');
+      const url = `${cleanBase}?ex_ch=${encodeURIComponent(buildExChQuery())}&_=${Date.now()}`;
+
+      const refreshBtn = document.getElementById('refresh-btn');
+      if (refreshBtn) refreshBtn.classList.add('spinning');
+
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        const arr = data && Array.isArray(data.msgArray) ? data.msgArray : null;
+        if (!arr || arr.length === 0) throw new Error('回傳資料無 msgArray');
+
+        let latestMatchTime = '';
+
+        arr.forEach(item => {
+          const code = item.c;
+          const prev = parseNum(item.y);
+          const open = parseNum(item.o);
+          const high = parseNum(item.h);
+          const low = parseNum(item.l);
+          const vol = parseNum(item.v);
+          const matchTime = item.t || '';
+          if (matchTime && matchTime > latestMatchTime) latestMatchTime = matchTime;
+
+          // 嚴格解析成交價 z：若為 "-" 或空值，依序退回買一 b、賣一 a、開盤 o、昨收 y
+          const bids = splitOrderField(item.b);
+          const asks = splitOrderField(item.a);
+          const bidVols = splitOrderField(item.g);
+          const askVols = splitOrderField(item.f);
+
+          let latestPrice = parseNum(item.z);
+          if (latestPrice === null && bids.length > 0 && !Number.isNaN(bids[0])) latestPrice = bids[0];
+          if (latestPrice === null && asks.length > 0 && !Number.isNaN(asks[0])) latestPrice = asks[0];
+          if (latestPrice === null) latestPrice = open;
+          if (latestPrice === null) latestPrice = prev;
+
+          // 更新大盤加權指數 t00
+          if (code === 't00') {
+            if (prev !== null) taiexState.prev = prev;
+            if (latestPrice !== null) taiexState.price = latestPrice;
+            updateTaiexDisplay();
+            return;
+          }
+
+          // 更新 15 檔個股 / ETF
+          const s = stocks.find(x => x.code === code);
+          if (!s) return;
+
+          if (prev !== null) s.prev = prev;
+          if (open !== null) s.open = open;
+          if (high !== null) s.high = high;
+          if (low !== null) s.low = low;
+          if (vol !== null) s.vol = Math.round(vol);
+
+          if (latestPrice !== null) {
+            s.flash = latestPrice > s.price ? 'flash-up' : latestPrice < s.price ? 'flash-down' : '';
+            s.price = latestPrice;
+            if (s.history[s.history.length - 1] !== latestPrice) {
+              s.history.push(latestPrice);
+              if (s.history.length > 20) s.history.shift();
+            }
+          }
+
+          // 解析真實五檔報價
+          let buyRatio = 0.5;
+          if (bids.length > 0 || asks.length > 0) {
+            const obRows = [];
+            let sumB = 0, sumA = 0;
+            for (let i = 0; i < 5; i++) {
+              const bP = bids[i] ?? null;
+              const bV = bidVols[i] ?? 0;
+              const aP = asks[i] ?? null;
+              const aV = askVols[i] ?? 0;
+              sumB += bV;
+              sumA += aV;
+              obRows.push({ bP, bV, aP, aV });
+            }
+            s.realOrderBook = obRows;
+            if (sumB + sumA > 0) buyRatio = sumB / (sumB + sumA);
+          }
+
+          // 依據即時漲跌幅 + 真實五檔買賣盤力道微調 AI 預估區間
+          const pct = s.prev ? ((s.price - s.prev) / s.prev) * 100 : 0;
+          const obBias = (buyRatio - 0.5) * 1.2; // 買盤偏強時微幅上修預估
+          s.liveLow = Number((s.estLow + pct * 0.12 + obBias * 0.5).toFixed(2));
+          s.liveHigh = Number((s.estHigh + pct * 0.18 + obBias).toFixed(2));
+        });
+
+        isProxyConnected = true;
+        isSimulating = false;
+        updateConnectionUI(latestMatchTime);
+        renderStockList();
+        if (!document.getElementById('tab-forecast').classList.contains('hidden')) renderForecast();
+        if (activeSheetCode) updateSheet(activeSheetCode);
+
+        return { ok: true, time: latestMatchTime };
+      } catch (err) {
+        isProxyConnected = false;
+        updateConnectionUI();
+        if (isManualTest) {
+          return { ok: false, error: err.message || '連線失敗' };
+        }
+        return { ok: false, error: err.message };
+      } finally {
+        if (refreshBtn) setTimeout(() => refreshBtn.classList.remove('spinning'), 350);
+      }
+    }
+
+    function updateTaiexDisplay() {
+      const elVal = document.getElementById('idx-taiex');
+      const elChg = document.getElementById('idx-taiex-chg');
+      const diff = taiexState.price - taiexState.prev;
+      const pct = taiexState.prev ? (diff / taiexState.prev) * 100 : 0;
+
+      elVal.textContent = taiexState.price.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      elChg.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+      elChg.className = `index-chg mono ${diff > 0 ? 'text-up' : diff < 0 ? 'text-down' : ''}`;
+    }
+
+    function updateConnectionUI(matchTime = '') {
+      const pill = document.getElementById('conn-pill');
+      const text = document.getElementById('conn-text');
+      const banner = document.getElementById('proxy-banner');
+      const simSw = document.getElementById('sim-switch');
+      const syncEl = document.getElementById('last-sync-time');
+
+      if (proxyUrl && isProxyConnected) {
+        pill.classList.add('live');
+        text.textContent = '證交所即時';
+        banner.classList.add('hidden');
+        simSw.classList.remove('on');
+        simSw.classList.add('disabled');
+        simSw.setAttribute('aria-checked', 'false');
+        const nowStr = matchTime || new Date().toLocaleTimeString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
+        syncEl.textContent = `證交所同步 ${nowStr}`;
+      } else {
+        pill.classList.remove('live');
+        text.textContent = isSimulating ? '盤中模擬中' : '基準價模式';
+        simSw.classList.remove('disabled');
+        if (!proxyUrl && sessionStorage.getItem('proxy_banner_dismissed') !== '1') {
+          banner.classList.remove('hidden');
+        }
+        if (!isSimulating) {
+          syncEl.textContent = '2026/12/11 基準價';
+        }
+      }
+    }
+
+    function handleConnPillClick() {
+      if (proxyUrl && isProxyConnected) {
+        manualRefresh();
+      } else {
+        switchTab('alerts');
+      }
+    }
+
+    function dismissProxyBanner() {
+      sessionStorage.setItem('proxy_banner_dismissed', '1');
+      document.getElementById('proxy-banner').classList.add('hidden');
+    }
+
+    async function manualRefresh() {
+      if (proxyUrl) {
+        const res = await fetchRealTwseQuotes(true);
+        if (res.ok) {
+          showToast('證交所即時報價已更新', `已同步大盤與 15 檔標的最新成交價與五檔。`);
+        } else {
+          showToast('即時報價連線失敗', `請檢查中繼網址是否正確（${res.error}）。`);
+        }
+      } else {
+        showToast('目前為基準價模式', '請至「設定」分頁綁定 Cloudflare Worker 網址即可同步證交所即時報價。');
+      }
+    }
+
+    async function saveAndTestProxy() {
+      const input = document.getElementById('proxy-url-input');
+      const statusBox = document.getElementById('proxy-status-box');
+      const btn = document.getElementById('btn-save-proxy');
+      const raw = (input.value || '').trim();
+
+      if (!raw || !/^https?:\/\//i.test(raw)) {
+        statusBox.className = 'proxy-status-box err mono';
+        statusBox.textContent = '請輸入有效的 https:// 開頭 Worker 網址。';
+        return;
+      }
+
+      btn.textContent = '連線測試中...';
+      proxyUrl = raw;
+      localStorage.setItem(PROXY_STORAGE_KEY, proxyUrl);
+
+      const res = await fetchRealTwseQuotes(true);
+      btn.textContent = '儲存並測試連線';
+
+      if (res.ok) {
+        const s0050 = stocks.find(x => x.code === '0050');
+        const s2330 = stocks.find(x => x.code === '2330');
+        statusBox.className = 'proxy-status-box ok mono';
+        statusBox.textContent = `連線成功！已同步證交所報價｜0050: ${fmt(s0050.price, s0050.sector)}｜2330: ${fmt(s2330.price, s2330.sector)}`;
+        startPolling();
+        showToast('已啟用證交所即時報價', '每 5 秒自動同步大盤、15 檔個股與真實五檔。');
+      } else {
+        statusBox.className = 'proxy-status-box err mono';
+        statusBox.textContent = `連線失敗：${res.error}。請確認 Worker 已部署且允許 CORS。`;
+      }
+    }
+
+    function clearProxySetting() {
+      proxyUrl = '';
+      isProxyConnected = false;
+      localStorage.removeItem(PROXY_STORAGE_KEY);
+      document.getElementById('proxy-url-input').value = '';
+      const statusBox = document.getElementById('proxy-status-box');
+      statusBox.className = 'proxy-status-box';
+      statusBox.textContent = '';
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+      stocks.forEach(s => { s.realOrderBook = null; });
+      sessionStorage.removeItem('proxy_banner_dismissed');
+      updateConnectionUI();
+      showToast('已清除中繼設定', '目前切換回 2026/12/11 基準價模式。');
+    }
+
+    function startPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      if (!proxyUrl) return;
+      pollTimer = setInterval(() => {
+        if (document.visibilityState === 'visible') {
+          fetchRealTwseQuotes(false);
+        }
+      }, 5000);
+    }
+
+    // =========================================================================
+    // 6. 台灣時間倒數與 09:00 自動推播引擎
     // =========================================================================
     function updateClock() {
       const now = new Date();
@@ -1645,20 +2190,10 @@ while True:
       const mins = tw.getHours() * 60 + tw.getMinutes();
       const isWeekday = day >= 1 && day <= 5;
       const isTrading = isWeekday && mins >= 540 && mins <= 810;
-      const dateKey = `${tw.getFullYear()}-${tw.getMonth()+1}-${tw.getDate()}`;
+      const dateKey = `${tw.getFullYear()}-${tw.getMonth() + 1}-${tw.getDate()}`;
 
-      const dot = document.getElementById('header-status-dot');
-      const prefix = document.getElementById('countdown-prefix');
+      document.getElementById('countdown-prefix').textContent = isTrading ? '盤中' : '開盤';
 
-      if (isTrading) {
-        dot.classList.add('live');
-        prefix.textContent = '盤中交易';
-      } else {
-        dot.classList.remove('live');
-        prefix.textContent = '距開盤';
-      }
-
-      // 每日 09:00:00 自動推播
       if (isWeekday && tw.getHours() === 9 && tw.getMinutes() === 0 && tw.getSeconds() === 0) {
         if (lastNotifiedDate !== dateKey) {
           lastNotifiedDate = dateKey;
@@ -1666,7 +2201,6 @@ while True:
         }
       }
 
-      // 計算距離下次交易日 09:00
       let next = new Date(tw);
       next.setHours(9, 0, 0, 0);
       if (tw >= next || day === 0 || day === 6) {
@@ -1682,7 +2216,6 @@ while True:
       document.getElementById('countdown-time').textContent = `${h}:${m}:${s}`;
     }
 
-    // Web Audio API 輕柔開盤鐘聲
     function playChime() {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1707,18 +2240,21 @@ while True:
       const sw = document.getElementById('notif-switch');
       const statusText = document.getElementById('notif-status-text');
       if (!('Notification' in window)) {
-        sw.classList.toggle('on');
+        const isOn = sw.classList.toggle('on');
+        sw.setAttribute('aria-checked', String(isOn));
         showToast('已啟用 App 內通知', '瀏覽器開啟時將於每日 09:00 響鈴提醒。');
         return;
       }
       if (Notification.permission === 'granted') {
         const isOn = sw.classList.toggle('on');
+        sw.setAttribute('aria-checked', String(isOn));
         statusText.textContent = isOn ? '已啟用：每週一至週五 09:00 自動推播' : '已暫停 09:00 自動推播';
         return;
       }
       Notification.requestPermission().then(perm => {
         if (perm === 'granted') {
           sw.classList.add('on');
+          sw.setAttribute('aria-checked', 'true');
           statusText.textContent = '已啟用：每週一至週五 09:00 自動推播';
           playChime();
           showToast('開盤通知已開啟', '每個交易日 09:00 將自動推播台股 AI 戰情。');
@@ -1730,8 +2266,10 @@ while True:
 
     function triggerMarketOpenAlert(isTest) {
       playChime();
+      const s0050 = stocks.find(x => x.code === '0050');
+      const s2330 = stocks.find(x => x.code === '2330');
       const title = isTest ? '測試：台股 09:00 開盤通知' : '台股 09:00 正式開盤';
-      const body = 'AI・半導體即時報價與漲幅預測已啟動，台積電預估 +1.1%~+2.7%。';
+      const body = `0050 ${fmt(s0050.price, s0050.sector)}｜台積電 ${fmt(s2330.price, s2330.sector)}｜即時報價與漲幅預測已啟動。`;
       showToast(title, body);
       if ('Notification' in window && Notification.permission === 'granted') {
         try { new Notification(title, { body }); } catch (e) {}
@@ -1754,47 +2292,45 @@ while True:
     }
 
     // =========================================================================
-    // 5. 盤中即時跳動模擬 (每 2.5 秒)
+    // 7. 選用：盤中模擬跳動 (預設關閉，僅無中繼時供測試動畫)
     // =========================================================================
+    function toggleSim() {
+      if (proxyUrl && isProxyConnected) {
+        showToast('目前為證交所真實即時模式', '已自動停用模擬跳動，顯示真實市場報價。');
+        return;
+      }
+      isSimulating = !isSimulating;
+      const sw = document.getElementById('sim-switch');
+      sw.classList.toggle('on', isSimulating);
+      sw.setAttribute('aria-checked', String(isSimulating));
+      updateConnectionUI();
+    }
+
     function simulateTick() {
-      if (!isLive) return;
+      if (!isSimulating || (proxyUrl && isProxyConnected)) return;
       stocks.forEach(s => {
         const tick = getTick(s.price, s.sector);
-        const move = Math.floor(Math.random() * 4) - 1; // 微幅偏多隨機跳動
+        const move = Math.floor(Math.random() * 4) - 1;
         const next = Math.max(s.prev * 0.91, Math.min(s.prev * 1.09, s.price + move * tick));
         s.flash = next > s.price ? 'flash-up' : next < s.price ? 'flash-down' : '';
         s.price = Number(next.toFixed(2));
         s.history.push(s.price);
-        if (s.history.length > 18) s.history.shift();
+        if (s.history.length > 20) s.history.shift();
 
         const pct = ((s.price - s.prev) / s.prev) * 100;
-        s.liveLow = Number((s.estLow + pct * 0.15).toFixed(2));
-        s.liveHigh = Number((s.estHigh + pct * 0.20).toFixed(2));
+        s.liveLow = Number((s.estLow + pct * 0.12).toFixed(2));
+        s.liveHigh = Number((s.estHigh + pct * 0.18).toFixed(2));
       });
 
-      // 同步微調加權指數 (參考台積電 2330)
-      const tsmc = stocks.find(x => x.code === '2330') || stocks[0];
-      const tsmcPct = (tsmc.price - 2005.0) / 2005.0;
-      const taiex = 36814.39 * (1 + tsmcPct * 0.65);
-      document.getElementById('idx-taiex').textContent = taiex.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-
       const nowStr = new Date().toLocaleTimeString('zh-TW', { timeZone: 'Asia/Taipei', hour12: false });
-      document.getElementById('last-tick-time').textContent = nowStr;
-
+      document.getElementById('last-sync-time').textContent = `模擬跳動 ${nowStr}`;
       renderStockList();
       if (!document.getElementById('tab-forecast').classList.contains('hidden')) renderForecast();
       if (activeSheetCode) updateSheet(activeSheetCode);
     }
 
-    function toggleLive() {
-      isLive = !isLive;
-      const sw = document.getElementById('live-switch');
-      sw.classList.toggle('on', isLive);
-      sw.setAttribute('aria-checked', String(isLive));
-    }
-
     // =========================================================================
-    // 6. 渲染 Tab 1: 盤面清爽列表
+    // 8. 渲染 Tab 1: 盤面清爽列表
     // =========================================================================
     function setSector(cat) {
       currentSector = cat;
@@ -1804,7 +2340,7 @@ while True:
 
     function buildSparkline(s, estMidPct) {
       const W = 74, H = 26;
-      const target = s.prev * (1 + estMidPct / 100);
+      const target = s.price * (1 + estMidPct / 100);
       const vals = [...s.history, target];
       const min = Math.min(...vals) * 0.998;
       const max = Math.max(...vals) * 1.002;
@@ -1813,7 +2349,7 @@ while True:
       const splitX = W * 0.72;
 
       const pts = s.history.map((v, i) => `${((i / Math.max(1, s.history.length - 1)) * splitX).toFixed(1)},${toY(v).toFixed(1)}`).join(' ');
-      const col = s.price >= s.prev ? '#FF4D6D' : '#00D68F';
+      const col = s.price >= s.prev ? '#FF4D6D' : '#00E599';
       const lastY = toY(s.price).toFixed(1);
 
       return `
@@ -1830,7 +2366,7 @@ while True:
 
       el.innerHTML = list.map(s => {
         const diff = s.price - s.prev;
-        const pct = (diff / s.prev) * 100;
+        const pct = s.prev ? (diff / s.prev) * 100 : 0;
         const cls = diff > 0 ? 'up' : diff < 0 ? 'down' : 'flat';
         const pLow = s.liveLow !== undefined ? s.liveLow : s.estLow;
         const pHigh = s.liveHigh !== undefined ? s.liveHigh : s.estHigh;
@@ -1861,7 +2397,7 @@ while True:
     }
 
     // =========================================================================
-    // 7. 渲染 Tab 2: AI 預測排行榜 (支援 全部 / ETF / 科技股 切換)
+    // 9. 渲染 Tab 2: AI 預測排行榜
     // =========================================================================
     function setForecastFilter(mode) {
       currentForecastFilter = mode;
@@ -1893,7 +2429,7 @@ while True:
                   <span class="rank-code mono">${s.code}</span>
                 </div>
               </div>
-              <span class="rank-upside mono">+${lo.toFixed(1)}% ~ +${hi.toFixed(1)}%</span>
+              <span class="rank-upside mono">${lo >= 0 ? '+' : ''}${lo.toFixed(1)}% ~ ${hi >= 0 ? '+' : ''}${hi.toFixed(1)}%</span>
             </div>
             <div class="rank-bar-track">
               <div class="rank-bar-fill" style="width:${widthPct}%"></div>
@@ -1909,44 +2445,7 @@ while True:
     }
 
     // =========================================================================
-    // 7. 渲染 Tab 2: AI 預測排行榜
-    // =========================================================================
-    function renderForecast() {
-      const ranked = [...stocks].sort((a, b) => (b.liveHigh ?? b.estHigh) - (a.liveHigh ?? a.estHigh));
-      const maxVal = Math.max(...ranked.map(s => s.liveHigh ?? s.estHigh), 4);
-
-      document.getElementById('forecast-list').innerHTML = ranked.map((s, idx) => {
-        const lo = s.liveLow ?? s.estLow;
-        const hi = s.liveHigh ?? s.estHigh;
-        const widthPct = Math.min(100, Math.max(18, (hi / maxVal) * 100));
-
-        return `
-          <div class="rank-row" onclick="openSheet('${s.code}')">
-            <div class="rank-top">
-              <div class="rank-left">
-                <span class="rank-num mono ${idx < 3 ? 'top3' : ''}">${String(idx + 1).padStart(2, '0')}</span>
-                <div>
-                  <span class="rank-name">${s.name}</span>
-                  <span class="rank-code mono">${s.code}</span>
-                </div>
-              </div>
-              <span class="rank-upside mono">+${lo.toFixed(1)}% ~ +${hi.toFixed(1)}%</span>
-            </div>
-            <div class="rank-bar-track">
-              <div class="rank-bar-fill" style="width:${widthPct}%"></div>
-            </div>
-            <div class="rank-bottom mono">
-              <span>支撐 ${fmt(s.support)}</span>
-              <span>信心度 ${s.conf}%</span>
-              <span>壓力 ${fmt(s.resist)}</span>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // =========================================================================
-    // 8. 渲染 Tab 3: 產業快訊
+    // 10. 渲染 Tab 3: 產業與 ETF 快訊
     // =========================================================================
     function setNewsCat(cat) {
       currentNewsCat = cat;
@@ -1958,7 +2457,7 @@ while True:
       const kw = (document.getElementById('news-search').value || '').trim().toLowerCase();
       const filtered = newsData.filter(n => {
         const matchCat = currentNewsCat === 'ALL' || n.cat === currentNewsCat;
-        const matchKw = !kw || n.title.toLowerCase().includes(kw) || n.lead.toLowerCase().includes(kw);
+        const matchKw = !kw || n.title.toLowerCase().includes(kw) || n.lead.toLowerCase().includes(kw) || n.tags.some(t => t.toLowerCase().includes(kw));
         return matchCat && matchKw;
       });
 
@@ -1994,7 +2493,7 @@ while True:
     }
 
     // =========================================================================
-    // 9. 互動式底部抽屜 (預測區間錐圖表 + 五檔報價)
+    // 11. 互動式底部抽屜 (開高低量 + 預測區間錐圖表 + 真實/推估五檔)
     // =========================================================================
     function openSheet(code) {
       activeSheetCode = code;
@@ -2010,7 +2509,7 @@ while True:
     function updateSheet(code) {
       const s = stocks.find(x => x.code === code) || stocks[0];
       const diff = s.price - s.prev;
-      const pct = (diff / s.prev) * 100;
+      const pct = s.prev ? (diff / s.prev) * 100 : 0;
       const colCls = diff > 0 ? 'text-up' : diff < 0 ? 'text-down' : '';
 
       document.getElementById('sh-name').textContent = s.name;
@@ -2020,17 +2519,19 @@ while True:
       priceEl.textContent = fmt(s.price, s.sector);
       priceEl.className = `sheet-price mono ${colCls}`;
 
+      const dec = (s.sector === '熱門 ETF' || s.price < 50) ? 2 : 1;
       const chgEl = document.getElementById('sh-chg');
-      chgEl.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(s.sector === '熱門 ETF' || s.price < 50 ? 2 : 1)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
+      chgEl.textContent = `${diff >= 0 ? '+' : ''}${diff.toFixed(dec)} (${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
       chgEl.className = `sheet-chg mono ${colCls}`;
 
+      document.getElementById('sh-open').textContent = fmt(s.open, s.sector);
+      document.getElementById('sh-high').textContent = fmt(s.high, s.sector);
+      document.getElementById('sh-low').textContent = fmt(s.low, s.sector);
+      document.getElementById('sh-vol').textContent = (s.vol || 0).toLocaleString();
+
       const noteEl = document.getElementById('sh-note');
-      if (s.note) {
-        noteEl.textContent = s.note;
-        noteEl.style.display = 'block';
-      } else {
-        noteEl.style.display = 'none';
-      }
+      noteEl.textContent = s.note || '';
+      noteEl.style.display = s.note ? 'block' : 'none';
 
       const lo = s.liveLow ?? s.estLow;
       const hi = s.liveHigh ?? s.estHigh;
@@ -2038,7 +2539,7 @@ while True:
       const tHigh = s.price * (1 + hi / 100);
 
       document.getElementById('sh-range').textContent = `${fmt(tLow, s.sector)}~${fmt(tHigh, s.sector)}`;
-      document.getElementById('sh-upside').textContent = `+${lo.toFixed(1)}%~+${hi.toFixed(1)}%`;
+      document.getElementById('sh-upside').textContent = `${lo >= 0 ? '+' : ''}${lo.toFixed(1)}%~${hi >= 0 ? '+' : ''}${hi.toFixed(1)}%`;
       document.getElementById('sh-conf').textContent = `${s.conf}%`;
 
       renderSheetChart(s, tLow, tHigh);
@@ -2047,7 +2548,7 @@ while True:
 
     function renderSheetChart(s, tLow, tHigh) {
       const svg = document.getElementById('sh-svg');
-      const W = 380, H = 140, padL = 8, padR = 46, padT = 14, padB = 20;
+      const W = 380, H = 140, padL = 8, padR = 48, padT = 14, padB = 20;
       const plotW = W - padL - padR, plotH = H - padT - padB;
       const all = [...s.history, tLow, tHigh, s.prev];
       const min = Math.min(...all) * 0.996, max = Math.max(...all) * 1.004;
@@ -2062,7 +2563,7 @@ while True:
       }));
       const pts = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
       const lastY = toY(s.price), yHi = toY(tHigh), yLo = toY(tLow), yPrev = toY(s.prev);
-      const col = s.price >= s.prev ? '#FF4D6D' : '#00D68F';
+      const col = s.price >= s.prev ? '#FF4D6D' : '#00E599';
 
       svg.innerHTML = `
         <defs>
@@ -2073,16 +2574,16 @@ while True:
         </defs>
         <line x1="${padL}" y1="${yPrev.toFixed(1)}" x2="${endX}" y2="${yPrev.toFixed(1)}" stroke="rgba(255,255,255,0.12)" stroke-dasharray="3,3"/>
         <polygon points="${splitX.toFixed(1)},${lastY.toFixed(1)} ${endX.toFixed(1)},${yHi.toFixed(1)} ${endX.toFixed(1)},${yLo.toFixed(1)}" fill="url(#coneG)"/>
-        <line x1="${splitX.toFixed(1)}" y1="${lastY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${((yHi+yLo)/2).toFixed(1)}" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="3,3"/>
+        <line x1="${splitX.toFixed(1)}" y1="${lastY.toFixed(1)}" x2="${endX.toFixed(1)}" y2="${((yHi + yLo) / 2).toFixed(1)}" stroke="#38BDF8" stroke-width="1.4" stroke-dasharray="3,3"/>
         <polyline fill="none" stroke="${col}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/>
         <circle cx="${splitX.toFixed(1)}" cy="${lastY.toFixed(1)}" r="3.5" fill="${col}"/>
-        <text x="${endX+5}" y="${(yHi+3).toFixed(1)}" fill="#FF4D6D" font-size="9.5" font-family="JetBrains Mono">${fmt(tHigh, s.sector)}</text>
-        <text x="${endX+5}" y="${(yLo+3).toFixed(1)}" fill="#38BDF8" font-size="9.5" font-family="JetBrains Mono">${fmt(tLow, s.sector)}</text>
-        <text x="${padL}" y="${H-4}" fill="#586274" font-size="9" font-family="JetBrains Mono">09:00</text>
-        <text x="${splitX-12}" y="${H-4}" fill="#8B95A5" font-size="9" font-family="JetBrains Mono">現價</text>
-        <text x="${endX-24}" y="${H-4}" fill="#38BDF8" font-size="9" font-family="JetBrains Mono">13:30</text>
+        <text x="${endX + 5}" y="${(yHi + 3).toFixed(1)}" fill="#FF4D6D" font-size="9.5" font-family="JetBrains Mono">${fmt(tHigh, s.sector)}</text>
+        <text x="${endX + 5}" y="${(yLo + 3).toFixed(1)}" fill="#38BDF8" font-size="9.5" font-family="JetBrains Mono">${fmt(tLow, s.sector)}</text>
+        <text x="${padL}" y="${H - 4}" fill="#586274" font-size="9" font-family="JetBrains Mono">09:00</text>
+        <text x="${splitX - 12}" y="${H - 4}" fill="#8B95A5" font-size="9" font-family="JetBrains Mono">現價</text>
+        <text x="${endX - 24}" y="${H - 4}" fill="#38BDF8" font-size="9" font-family="JetBrains Mono">13:30</text>
         <g id="sh-ch" style="display:none;">
-          <line id="sh-ch-l" x1="0" y1="${padT}" x2="0" y2="${padT+plotH}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="2,2"/>
+          <line id="sh-ch-l" x1="0" y1="${padT}" x2="0" y2="${padT + plotH}" stroke="rgba(255,255,255,0.28)" stroke-dasharray="2,2"/>
           <circle id="sh-ch-d" cx="0" cy="0" r="3.5" fill="#F8FAFC"/>
         </g>
       `;
@@ -2095,7 +2596,8 @@ while True:
         const d = document.getElementById('sh-ch-d');
         const out = document.getElementById('sh-readout');
         g.style.display = 'block';
-        l.setAttribute('x1', x.toFixed(1)); l.setAttribute('x2', x.toFixed(1));
+        l.setAttribute('x1', x.toFixed(1));
+        l.setAttribute('x2', x.toFixed(1));
 
         if (x <= splitX) {
           const idx = Math.min(coords.length - 1, Math.max(0, Math.round(((x - padL) / (splitX - padL)) * (coords.length - 1))));
@@ -2116,37 +2618,55 @@ while True:
     }
 
     function renderSheetOrderBook(s) {
-      const step = getTick(s.price, s.sector);
+      const badge = document.getElementById('sh-ob-badge');
+      let rows = [];
       let tBid = 0, tAsk = 0, maxV = 1;
-      const rows = [];
-      for (let i = 0; i < 5; i++) {
-        const bP = s.price - (i + 1) * step;
-        const aP = s.price + i * step;
-        const bV = Math.floor(Math.abs(Math.sin(s.price * 0.7 + i * 2.1)) * 160) + 15;
-        const aV = Math.floor(Math.abs(Math.cos(s.price * 0.7 + i * 1.5)) * 150) + 12;
-        tBid += bV; tAsk += aV; maxV = Math.max(maxV, bV, aV);
-        rows.push({ bP, aP, bV, aV });
+
+      if (s.realOrderBook && s.realOrderBook.length > 0) {
+        badge.textContent = '證交所真實五檔';
+        badge.className = 'ob-source-badge real';
+        rows = s.realOrderBook;
+        rows.forEach(r => {
+          tBid += r.bV || 0;
+          tAsk += r.aV || 0;
+          maxV = Math.max(maxV, r.bV || 0, r.aV || 0);
+        });
+      } else {
+        badge.textContent = '推估五檔';
+        badge.className = 'ob-source-badge';
+        const step = getTick(s.price, s.sector);
+        for (let i = 0; i < 5; i++) {
+          const bP = s.price - (i + 1) * step;
+          const aP = s.price + i * step;
+          const bV = Math.floor(Math.abs(Math.sin(s.price * 0.7 + i * 2.1)) * 160) + 15;
+          const aV = Math.floor(Math.abs(Math.cos(s.price * 0.7 + i * 1.5)) * 150) + 12;
+          tBid += bV;
+          tAsk += aV;
+          maxV = Math.max(maxV, bV, aV);
+          rows.push({ bP, aP, bV, aV });
+        }
       }
-      const buyPct = Math.round((tBid / (tBid + tAsk)) * 100);
+
+      const buyPct = (tBid + tAsk) > 0 ? Math.round((tBid / (tBid + tAsk)) * 100) : 50;
       document.getElementById('sh-ob-ratio').textContent = `買盤 ${buyPct}% · 賣盤 ${100 - buyPct}%`;
       document.getElementById('sh-ob-bar').style.width = `${buyPct}%`;
 
       document.getElementById('sh-ob-rows').innerHTML = rows.map(r => {
-        const bCol = r.bP > s.prev ? 'text-up' : r.bP < s.prev ? 'text-down' : '';
-        const aCol = r.aP > s.prev ? 'text-up' : r.aP < s.prev ? 'text-down' : '';
-        const bW = Math.round((r.bV / maxV) * 100);
-        const aW = Math.round((r.aV / maxV) * 100);
+        const bCol = r.bP !== null ? (r.bP > s.prev ? 'text-up' : r.bP < s.prev ? 'text-down' : '') : '';
+        const aCol = r.aP !== null ? (r.aP > s.prev ? 'text-up' : r.aP < s.prev ? 'text-down' : '') : '';
+        const bW = Math.round(((r.bV || 0) / maxV) * 100);
+        const aW = Math.round(((r.aV || 0) / maxV) * 100);
         return `
           <div class="ob-row">
             <div class="ob-vol-cell">
               <div class="ob-vol-bar" style="right:4px; width:${bW}%; background:rgba(255,77,109,0.16);"></div>
-              <span style="position:relative;z-index:1;">${r.bV}</span>
+              <span style="position:relative;z-index:1;">${r.bV || '-'}</span>
             </div>
-            <div class="${bCol}" style="text-align:right; padding-right:8px; font-weight:600;">${fmt(r.bP, s.sector)}</div>
-            <div class="${aCol}" style="text-align:left; padding-left:8px; font-weight:600;">${fmt(r.aP, s.sector)}</div>
+            <div class="${bCol}" style="text-align:right; padding-right:8px; font-weight:600;">${r.bP !== null ? fmt(r.bP, s.sector) : '--'}</div>
+            <div class="${aCol}" style="text-align:left; padding-left:8px; font-weight:600;">${r.aP !== null ? fmt(r.aP, s.sector) : '--'}</div>
             <div class="ob-vol-cell" style="justify-content:flex-end;">
-              <div class="ob-vol-bar" style="left:4px; width:${aW}%; background:rgba(0,214,143,0.16);"></div>
-              <span style="position:relative;z-index:1;">${r.aV}</span>
+              <div class="ob-vol-bar" style="left:4px; width:${aW}%; background:rgba(0,229,153,0.16);"></div>
+              <span style="position:relative;z-index:1;">${r.aV || '-'}</span>
             </div>
           </div>
         `;
@@ -2154,7 +2674,7 @@ while True:
     }
 
     // =========================================================================
-    // 10. 分頁切換與程式碼複製
+    // 12. 分頁切換與程式碼一鍵複製
     // =========================================================================
     function switchTab(name) {
       ['market', 'forecast', 'news', 'alerts'].forEach(t => {
@@ -2167,30 +2687,44 @@ while True:
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function copyPythonSnippet() {
-      const text = document.getElementById('py-code').textContent;
+    function copyText(preId, btnId) {
+      const text = document.getElementById(preId).textContent;
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      const btn = document.getElementById('copy-py-btn');
-      btn.textContent = '已複製程式碼';
-      setTimeout(() => btn.textContent = '複製程式碼', 2000);
+      const btn = document.getElementById(btnId);
+      const orig = btn.textContent;
+      btn.textContent = '已複製到剪貼簿！';
+      setTimeout(() => { btn.textContent = orig; }, 2000);
     }
 
-    // 初始化
+    // 啟動初始化
     window.addEventListener('DOMContentLoaded', () => {
       initPWA();
+
+      if (proxyUrl) {
+        document.getElementById('proxy-url-input').value = proxyUrl;
+        fetchRealTwseQuotes(false).then(() => startPolling());
+      } else {
+        updateConnectionUI();
+      }
+
       if ('Notification' in window && Notification.permission === 'granted') {
-        document.getElementById('notif-switch').classList.add('on');
+        const sw = document.getElementById('notif-switch');
+        sw.classList.add('on');
+        sw.setAttribute('aria-checked', 'true');
         document.getElementById('notif-status-text').textContent = '已啟用：每週一至週五 09:00 自動推播';
       }
+
+      updateTaiexDisplay();
       updateClock();
       renderStockList();
       renderForecast();
       renderNews();
+
       setInterval(updateClock, 1000);
       setInterval(simulateTick, 2500);
     });
